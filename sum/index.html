@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Sum Game!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background shapes -->
+  <div class="bg-shapes" id="bg-shapes"></div>
+
+  <!-- MAIN MENU SCREEN -->
+  <div id="menu-screen" class="screen active">
+    <div class="menu-container">
+      <h1 class="game-title">FUN SUM!</h1>
+      <p class="subtitle">Let's learn to add numbers!</p>
+
+      <div class="section-label">Choose a Game Mode</div>
+      <div class="mode-selector">
+        <button class="mode-btn selected" data-mode="1">
+          <span class="mode-icon">&#x2795;</span>
+          <span class="mode-name">Add Two Numbers</span>
+          <span class="mode-desc">What is 2 + 3?</span>
+        </button>
+        <button class="mode-btn" data-mode="2">
+          <span class="mode-icon">&#x2753;</span>
+          <span class="mode-name">Find the Missing</span>
+          <span class="mode-desc">2 + ? = 5</span>
+        </button>
+        <button class="mode-btn" data-mode="3">
+          <span class="mode-icon">&#x1F522;</span>
+          <span class="mode-name">Count &amp; Add</span>
+          <span class="mode-desc">Count blocks to find the sum</span>
+        </button>
+        <button class="mode-btn" data-mode="4">
+          <span class="mode-icon">&#x2696;&#xFE0F;</span>
+          <span class="mode-name">Which is More?</span>
+          <span class="mode-desc">Compare two groups</span>
+        </button>
+      </div>
+
+      <div class="section-label">Choose a Level</div>
+      <div class="level-selector">
+        <button class="level-btn selected" data-level="1">
+          <span class="level-stars">&#x2B50;</span>
+          <span class="level-name">Easy</span>
+          <span class="level-range">1 &#8211; 5</span>
+        </button>
+        <button class="level-btn" data-level="2">
+          <span class="level-stars">&#x2B50;&#x2B50;</span>
+          <span class="level-name">Medium</span>
+          <span class="level-range">1 &#8211; 10</span>
+        </button>
+        <button class="level-btn" data-level="3">
+          <span class="level-stars">&#x2B50;&#x2B50;&#x2B50;</span>
+          <span class="level-name">Hard</span>
+          <span class="level-range">1 &#8211; 15</span>
+        </button>
+      </div>
+
+      <button id="start-btn" class="start-btn">&#x1F680; Let's Play!</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div class="game-header">
+      <button id="back-btn" class="icon-btn" title="Back to menu">&#x1F3E0;</button>
+      <div class="score-display">
+        <span class="score-label">Score</span>
+        <span id="score-value" class="score-value">0</span>
+      </div>
+      <div class="question-display">
+        <span class="q-label">Question</span>
+        <span id="question-num" class="q-value">1 / 10</span>
+      </div>
+      <div class="streak-display">
+        <span class="streak-label">&#x1F525; Streak</span>
+        <span id="streak-value" class="streak-value">0</span>
+      </div>
+    </div>
+
+    <div class="game-body">
+      <!-- Visual area showing blocks -->
+      <div id="visual-area" class="visual-area"></div>
+
+      <!-- Question text -->
+      <div id="question-text" class="question-text"></div>
+
+      <!-- Answer choices -->
+      <div id="answer-area" class="answer-area"></div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar-container">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="screen">
+    <div class="result-container">
+      <div id="result-emoji" class="result-emoji"></div>
+      <h2 id="result-title" class="result-title"></h2>
+      <p id="result-message" class="result-message"></p>
+      <div id="result-score" class="result-score"></div>
+      <div class="result-stars" id="result-stars"></div>
+      <div class="result-buttons">
+        <button id="play-again-btn" class="start-btn">&#x1F504; Play Again</button>
+        <button id="menu-btn" class="start-btn secondary">&#x1F3E0; Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

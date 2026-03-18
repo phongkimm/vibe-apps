@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Game Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fredoka One', 'Comic Sans MS', sans-serif;
+      min-height: 100vh;
+      background: #1a1a2e;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(108,99,255,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(232,67,147,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(52,152,219,0.2) 0%, transparent 60%),
+        linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      z-index: -2;
+    }
+
+    /* Floating shapes */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      animation: floatShape linear infinite;
+    }
+    @keyframes floatShape {
+      0%   { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    .hub-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+
+    .hub-title {
+      font-size: 4rem;
+      background: linear-gradient(135deg, #6c63ff 0%, #e84393 50%, #f39c12 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+      filter: drop-shadow(0 2px 4px rgba(108,99,255,0.3));
+      text-align: center;
+    }
+
+    .hub-subtitle {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .game-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+      border: 3px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      padding: 40px 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      backdrop-filter: blur(10px);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+      transition: left 0.6s;
+    }
+    .game-card:hover::before { left: 100%; }
+    .game-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      border-color: rgba(255,255,255,0.3);
+      box-shadow: 0 20px 50px rgba(108,99,255,0.3);
+    }
+    .game-card:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .game-card-icon {
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    .game-card-title {
+      font-size: 1.8rem;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .game-card-desc {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .game-card.sum { border-color: rgba(108,99,255,0.3); }
+    .game-card.sum:hover { box-shadow: 0 20px 50px rgba(108,99,255,0.35); }
+    .game-card.tetris { border-color: rgba(46,204,113,0.3); }
+    .game-card.tetris:hover { box-shadow: 0 20px 50px rgba(46,204,113,0.35); }
+
+    @media (max-width: 600px) {
+      .hub-title { font-size: 2.8rem; }
+      .hub-subtitle { font-size: 1.1rem; margin-bottom: 32px; }
+      .game-grid { gap: 20px; }
+      .game-card { padding: 32px 24px; }
+      .game-card-icon { font-size: 4rem; }
+      .game-card-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes" id="bg-shapes"></div>
+
+  <div class="hub-container">
+    <h1 class="hub-title">KIDS GAME HUB</h1>
+    <p class="hub-subtitle">Pick a game and have fun!</p>
+
+    <div class="game-grid">
+      <a class="game-card sum" href="sum/index.html">
+        <div class="game-card-icon">&#x2795;</div>
+        <div class="game-card-title">Fun Sum!</div>
+        <div class="game-card-desc">Learn to add numbers with colorful blocks</div>
+      </a>
+
+      <a class="game-card tetris" href="tetris/index.html">
+        <div class="game-card-icon">&#x1F9E9;</div>
+        <div class="game-card-title">Tetris</div>
+        <div class="game-card-desc">Classic block-stacking puzzle game</div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Animated background shapes
+    (function() {
+      const container = document.getElementById('bg-shapes');
+      if (!container) return;
+      const colors = ['#6c63ff','#e84393','#3498db','#2ecc71','#f1c40f','#ff9f43','#a29bfe'];
+      for (let i = 0; i < 15; i++) {
+        const shape = document.createElement('div');
+        shape.className = 'bg-shape';
+        const size = 30 + Math.random() * 80;
+        shape.style.width = size + 'px';
+        shape.style.height = size + 'px';
+        shape.style.left = Math.random() * 100 + 'vw';
+        shape.style.background = colors[Math.floor(Math.random() * colors.length)];
+        shape.style.animationDuration = (12 + Math.random() * 20) + 's';
+        shape.style.animationDelay = (Math.random() * 15) + 's';
+        container.appendChild(shape);
+      }
+    })();
+  </script>
+</body>
+</html>

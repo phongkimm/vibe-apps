@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="left-panel">
+      <div id="hold-section">
+        <h3>HOLD</h3>
+        <canvas id="hold-canvas" width="120" height="120"></canvas>
+      </div>
+    </div>
+
+    <div id="center-panel">
+      <canvas id="board" width="360" height="720"></canvas>
+      <div id="rewind-indicator">◀◀ REWIND</div>
+      <div id="music-indicator">♪ MUSIC OFF</div>
+      <div id="overlay" class="hidden">
+        <div id="overlay-content">
+          <h1 id="overlay-title">TETRIS</h1>
+          <p id="overlay-message">Press ENTER to start</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="right-panel">
+      <div id="next-section">
+        <h3>NEXT</h3>
+        <canvas id="next-canvas" width="120" height="360"></canvas>
+      </div>
+      <div id="score-section">
+        <div class="stat">
+          <span class="label">SCORE</span>
+          <span class="value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="label">LEVEL</span>
+          <span class="value" id="level">1</span>
+        </div>
+        <div class="stat">
+          <span class="label">LINES</span>
+          <span class="value" id="lines">0</span>
+        </div>
+      </div>
+      <div id="controls-section">
+        <h3>CONTROLS</h3>
+        <ul>
+          <li><kbd>←</kbd> <kbd>→</kbd> Move</li>
+          <li><kbd>↑</kbd> Rotate CW</li>
+          <li><kbd>Z</kbd> Rotate CCW</li>
+          <li><kbd>↓</kbd> Soft Drop</li>
+          <li><kbd>Space</kbd> Hard Drop</li>
+          <li><kbd>C</kbd> Hold</li>
+          <li><kbd>R</kbd> Rewind</li>
+          <li><kbd>P</kbd> Pause</li>
+          <li><kbd>M</kbd> Music</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div id="mobile-controls">
+    <div class="mobile-row">
+      <button class="mobile-btn" id="btn-rotate-ccw">↺</button>
+      <button class="mobile-btn" id="btn-hard-drop">⤓</button>
+      <button class="mobile-btn" id="btn-rotate-cw">↻</button>
+    </div>
+    <div class="mobile-row">
+      <button class="mobile-btn" id="btn-left">◀</button>
+      <button class="mobile-btn" id="btn-down">▼</button>
+      <button class="mobile-btn" id="btn-right">▶</button>
+    </div>
+    <div class="mobile-row">
+      <button class="mobile-btn small" id="btn-hold">HOLD</button>
+      <button class="mobile-btn small" id="btn-rewind">⏪</button>
+      <button class="mobile-btn small" id="btn-pause">PAUSE</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
